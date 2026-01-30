@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Page Title -->
+  <title>Dev Detective | GitHub User Explorer</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!--APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- HEADER SECTION -->
+    <header class="app-header">
+      <div class="header-text">
+        <h1>Dev Detective</h1>
+        <p>
+          Search GitHub users, explore profiles and compare developers
+        </p>
+      </div>
+
+      <!-- Optional UI control -->
+      <div class="header-actions">
+        <button id="themeToggle" title="Toggle Dark Mode">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- SEARCH SECTION-->
+    <section class="search-section">
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Enter GitHub username (e.g. octocat)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="search-buttons">
+        <button id="searchBtn">Search</button>
+        <button id="resetBtn" class="secondary-btn">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!--STATUS / FEEDBACK-->
+    <section class="status-section">
+
+      <!-- Loading Skeleton -->
+      <div id="loadingSkeleton" class="loading-skeleton">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line small"></div>
+      </div>
+
+      <!-- Error Message -->
+      <p id="errorMessage" class="error-message">
+         User not found. Please check the username and try again.
+      </p>
+
+    </section>
+
+    <!-- PROFILE CARD -->
+    <section id="profileCard" class="profile-card">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="avatar-wrapper">
+          <img
+            id="avatar"
+            src=""
+            alt="GitHub User Avatar"
+          />
+        </div>
+
+        <div class="profile-basic-info">
+          <h2 id="userName">
+            User Name
+          </h2>
+
+          <a
+            id="profileLink"
+            href="#"
+            target="_blank"
+          >
+            View GitHub Profile
+          </a>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="profile-bio">
+        <p id="userBio">
+          User bio will appear here
+        </p>
+      </div>
+
+      <!-- Meta / Stats -->
+      <div class="profile-stats">
+        <span id="joinDate">
+          Joined: --
+        </span>
+
+        <span id="repoCount">
+          Repos: --
+        </span>
+
+        <span id="followers">
+          Followers: --
+        </span>
+      </div>
+
+    </section>
+
+    <!-- REPOSITORIES SECTION -->
+    <section class="repo-section">
+      <h3>
+        Latest Repositories
+      </h3>
+
+      <ul id="repoList">
+        <!-- Repo items will be injected by JavaScript -->
+      </ul>
+    </section>
+
+    <!--FOOTER-->
+    <footer class="app-footer">
+      <p>
+        Built with using GitHub API
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- MAIN JAVASCRIPT-->
+  <script src="script.js"></script>
+
+</body>
+</html>
